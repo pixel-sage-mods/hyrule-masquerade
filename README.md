@@ -15,13 +15,30 @@ compatibility, regular pull-request review, or ongoing support for upstream upda
 
 A mask quick select: hold D-pad Up and the game's own Quick Select opens as a drawer with the eight masks the Happy Mask Shop has unlocked (Keaton, Skull, Spooky, Bunny Hood, Goron, Zora, Gerudo, Mask of Truth). Aim, release to wear; B cancels; Y = Mask On/Off.
 
+### Quick Toggle + Amiibo variant (1.2)
+A one-button alternative to Standard; install one or the other, not both.
+
+> **Amiibo masks need your own amiibo.** This variant gives you no amiibo mask. An amiibo mask appears in the drawer only after you scan your own amiibo (a figure, or your own amiibo file) with the game's amiibo item and pick up the mask the game drops. Until then the drawer shows only the shop masks: that is expected, not a bug. How: see *Getting an amiibo mask in the game* below.
+
+- Tap D-pad Up (under 200 ms): the game's own mask on/off. The mask stays recorded, so its HUD icon stays.
+- Hold D-pad Up (200 ms): the quick select opens as a mask drawer. Aim and release to wear the mask; B cancels.
+- A pick works like a swap at the Happy Mask Shop and follows the shop's quest schedule. Amiibo masks you have scanned and picked up (see the note above) come after the shop masks. One is in the inventory at a time: picking one swaps it in for the one held before, which stays in the drawer. Compatible with the Majora's Mask mod, whose mask appears once picked up.
+- Y in the drawer is the game's own Sort.
+
+#### Getting an amiibo mask in the game
+1. Turn amiibo on: System tab > Options > Game tab > amiibo, and enable it. It then reads "amiibo enabled".
+2. On Triforce: put your own amiibo file in the game folder's `amiibo` folder. Then go to System tab > Options > System tab (Triforce's own) > NFC tag, pick your figure file and press Scan. It then reads "waiting".
+3. Select the amiibo item (the amiibo logo) with R, then use it with ZR on clear, open ground.
+4. Pick up the mask the game drops. From then on it is in the drawer.
+
 ## Platforms
 | Platform | Implementation | Release status |
 |---|---|---|
 | Lichii (Switch 2 emulator, build 177) | AArch64 `subsdk` module + IPS32 patch (`lichii/`) | existing release; reduced maintenance |
 | Longshot (PC recompilation) via the HSML loader | Windows DLL loaded by HSML (`hsml/`) | existing release; reduced maintenance |
 | Hookshot | same HSML DLL (played during development) | no |
-| Triforce, ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
+| Triforce (Linux) via HSML's native Linux loader | native `.so` loaded by HSML (`hsml/`, built by CI; see `BUILDING.md`) | version 1.2, not yet published (Standard and Quick Toggle + Amiibo) |
+| ReLink, other ports | community ports welcome — see `docs/PORTING.md` | no |
 
 ## Repository layout
 ```
@@ -44,8 +61,8 @@ Credit: please mention "Based on … by PixelSage" and link the GameBanana page 
 |---|---|---|
 | Python | 3.13 (3.10+ works) | `pip install keystone-engine==0.9.2 unicorn zstandard Pillow` (`lichii/requirements.txt`) |
 | llvm-mingw (clang + LLD) | 23.1.5 (the one Longshot 3.0.0's launcher installs) | other versions build working but not byte-identical binaries |
-| Windows PowerShell | 5.1 | HSML build scripts |
-| HSML | 1.3.0 / 2.0.0 | only to *run* the HSML edition (https://gamebanana.com/mods/741559) |
+| Windows PowerShell or PowerShell 7 | 5.1 / 7 (7 required on Linux) | HSML build scripts |
+| HSML | 1.3.0 / 2.0.0 (Windows); 2.1+ (Linux) | only to *run* the HSML edition (https://gamebanana.com/mods/741559) |
 
 **Game-derived inputs you must provide yourself (never included, never commit them):** from your own legally obtained dump of
 *The Legend of Zelda: Ocarina of Time* (Switch 2, title 0400486024DEC000, update v131072, main Build ID E0F3CCFAF50065AE4EA01EB5AEB13B1A45DA3348):
